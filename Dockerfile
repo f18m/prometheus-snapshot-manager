@@ -8,7 +8,7 @@ RUN CGO_ENABLED=0 GOOS=linux \
         -o /prometheus-snapshot-manager \
         ./cmd/prometheus-snapshot-manager
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata apprise
 COPY --from=builder /prometheus-snapshot-manager \
     /usr/local/bin/prometheus-snapshot-manager
